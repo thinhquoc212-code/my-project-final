@@ -1,0 +1,351 @@
+:root {
+  color-scheme: dark;
+  --nexus-bg: #0f0f0f;
+  --nexus-bg-soft: #131313;
+  --nexus-surface: #1b1b1b;
+  --nexus-surface-2: #20201f;
+  --nexus-surface-3: #2a2a2a;
+  --nexus-border: #4d4732;
+  --nexus-border-soft: rgba(153, 144, 119, 0.28);
+  --nexus-text: #fff6df;
+  --nexus-muted: #d0c6ab;
+  --nexus-dim: #8f8876;
+  --nexus-gold: #ffd700;
+  --nexus-gold-dim: #e9c400;
+  --nexus-cyan: #00e3fd;
+  --nexus-cyan-dim: #0ac8b9;
+  --nexus-red: #ff3b4f;
+  --nexus-green: #43e67f;
+  --nexus-purple: #8a2be2;
+  --nexus-radius: 8px;
+  --nexus-heading: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  --nexus-body: 'Segoe UI', 'Hanken Grotesk', Arial, sans-serif;
+  --nexus-mono: 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
+  --nexus-glow-gold: 0 0 26px rgba(255, 215, 0, 0.18);
+  --nexus-glow-cyan: 0 0 28px rgba(0, 227, 253, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--nexus-body);
+  background:
+    radial-gradient(circle at 18% 0%, rgba(0, 227, 253, 0.08), transparent 28%),
+    radial-gradient(circle at 76% 8%, rgba(255, 215, 0, 0.08), transparent 26%),
+    linear-gradient(180deg, #0f0f0f 0%, #11110f 55%, #0b0b0b 100%);
+  color: var(--nexus-text);
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #171d24;
+  border-bottom: 1px solid #26313d;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+button,
+input {
+  border: 1px solid var(--nexus-border-soft);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+
+button {
+  cursor: pointer;
+  background: var(--nexus-gold);
+  color: #151100;
+  font-weight: 700;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--nexus-cyan);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(0, 227, 253, 0.28);
+  color: #ffffff;
+}
+
+.ant-layout,
+.ant-layout-content {
+  background: var(--nexus-bg) !important;
+}
+
+.ant-card,
+.ant-table-wrapper .ant-table,
+.ant-table-wrapper .ant-table-container,
+.ant-modal-content,
+.ant-drawer-content,
+.ant-popover-inner,
+.ant-dropdown-menu {
+  border: 1px solid var(--nexus-border-soft) !important;
+  background: var(--nexus-surface) !important;
+  color: var(--nexus-text) !important;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36) !important;
+}
+
+.ant-card {
+  border-radius: var(--nexus-radius) !important;
+}
+
+.ant-card-head,
+.ant-table-thead > tr > th,
+.ant-table-tbody > tr > td {
+  border-color: rgba(153, 144, 119, 0.18) !important;
+  background: transparent !important;
+  color: var(--nexus-text) !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: rgba(0, 227, 253, 0.06) !important;
+}
+
+.ant-card-head-title,
+.ant-statistic-title,
+.ant-breadcrumb,
+.ant-breadcrumb a,
+.ant-form-item-label > label,
+.ant-pagination,
+.ant-empty-description {
+  color: var(--nexus-muted) !important;
+}
+
+.ant-statistic-content,
+.ant-typography,
+.ant-table {
+  color: var(--nexus-text) !important;
+}
+
+.ant-btn-primary {
+  border-color: var(--nexus-gold) !important;
+  background: var(--nexus-gold) !important;
+  color: #151100 !important;
+  box-shadow: var(--nexus-glow-gold) !important;
+}
+
+.ant-btn-default {
+  border-color: var(--nexus-border-soft) !important;
+  background: var(--nexus-surface-2) !important;
+  color: var(--nexus-text) !important;
+}
+
+.ant-btn-default:hover {
+  border-color: var(--nexus-cyan) !important;
+  color: var(--nexus-cyan) !important;
+}
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-select-selector,
+.ant-picker {
+  border-color: var(--nexus-border-soft) !important;
+  background: #10100f !important;
+  color: var(--nexus-text) !important;
+}
+
+.ant-input::placeholder,
+.ant-select-selection-placeholder {
+  color: var(--nexus-dim) !important;
+}
+
+.ant-menu-dark,
+.ant-layout-sider,
+.ant-layout-sider-trigger {
+  background: #0b0b0b !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected,
+.ant-menu-dark .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  background: rgba(255, 215, 0, 0.14) !important;
+  color: var(--nexus-gold) !important;
+}
+
+.ant-tag {
+  border-radius: 999px !important;
+  font-family: var(--nexus-mono);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.adminLightTheme,
+.adminLightTheme .ant-layout,
+.adminLightTheme .ant-layout-content {
+  background: #f5f7fb !important;
+  color: #172033 !important;
+}
+
+.adminLightTheme .ant-card,
+.adminLightTheme .ant-table-wrapper .ant-table,
+.adminLightTheme .ant-table-wrapper .ant-table-container,
+.adminLightTheme .ant-modal-content,
+.adminLightTheme .ant-drawer-content,
+.adminLightTheme .ant-popover-inner,
+.adminLightTheme .ant-dropdown-menu {
+  border: 1px solid #d8dee9 !important;
+  background: #ffffff !important;
+  color: #172033 !important;
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.08) !important;
+}
+
+.adminLightTheme .ant-card-head,
+.adminLightTheme .ant-table-thead > tr > th {
+  border-color: #e5e7eb !important;
+  background: #f8fafc !important;
+  color: #172033 !important;
+}
+
+.adminLightTheme .ant-table-tbody > tr > td {
+  border-color: #edf2f7 !important;
+  background: #ffffff !important;
+  color: #172033 !important;
+}
+
+.adminLightTheme .ant-table-tbody > tr:hover > td {
+  background: #f1f5f9 !important;
+}
+
+.adminLightTheme .ant-card-head-title,
+.adminLightTheme .ant-statistic-title,
+.adminLightTheme .ant-breadcrumb,
+.adminLightTheme .ant-breadcrumb a,
+.adminLightTheme .ant-form-item-label > label,
+.adminLightTheme .ant-pagination,
+.adminLightTheme .ant-empty-description {
+  color: #64748b !important;
+}
+
+.adminLightTheme .ant-statistic-content,
+.adminLightTheme .ant-typography,
+.adminLightTheme .ant-table {
+  color: #172033 !important;
+}
+
+.adminLightTheme .ant-btn-primary {
+  border-color: #1677ff !important;
+  background: #1677ff !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(22, 119, 255, 0.18) !important;
+}
+
+.adminLightTheme .ant-btn-default {
+  border-color: #d8dee9 !important;
+  background: #ffffff !important;
+  color: #172033 !important;
+}
+
+.adminLightTheme .ant-btn-default:hover {
+  border-color: #1677ff !important;
+  color: #1677ff !important;
+}
+
+.adminLightTheme .ant-input,
+.adminLightTheme .ant-input-affix-wrapper,
+.adminLightTheme .ant-input-number,
+.adminLightTheme .ant-select-selector,
+.adminLightTheme .ant-picker {
+  border-color: #d8dee9 !important;
+  background: #ffffff !important;
+  color: #172033 !important;
+}
+
+.adminLightTheme .ant-input::placeholder,
+.adminLightTheme .ant-select-selection-placeholder {
+  color: #94a3b8 !important;
+}
+
+.adminLightTheme .ant-menu,
+.adminLightTheme .ant-layout-sider,
+.adminLightTheme .ant-layout-sider-trigger {
+  background: #ffffff !important;
+  color: #172033 !important;
+}
+
+.adminLightTheme .ant-menu-item,
+.adminLightTheme .ant-menu-submenu-title {
+  color: #475569 !important;
+}
+
+.adminLightTheme .ant-menu-item-selected,
+.adminLightTheme .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  background: #e8f1ff !important;
+  color: #1677ff !important;
+}
+
+.adminLightTheme .ant-menu-item:hover,
+.adminLightTheme .ant-menu-submenu-title:hover {
+  color: #1677ff !important;
+}
+
+.search-bar {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.lane-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.lane-filter .active {
+  background: #f1d281;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid #26313d;
+  border-radius: 8px;
+  background: #171d24;
+}
+
+.form {
+  display: grid;
+  max-width: 360px;
+  gap: 12px;
+}
+
+.error {
+  color: #ff7b7b;
+}

@@ -1,0 +1,864 @@
+.page {
+  min-height: calc(100vh - 60px);
+  max-width: none;
+  margin: 0;
+  padding: 0 20px 72px;
+  background: #080D14;
+  color: #EEF3FF;
+}
+
+.subnav {
+  position: sticky;
+  top: 60px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 -20px 24px;
+  padding: 10px 20px;
+  border-top: 1px solid #1E2633;
+  border-bottom: 1px solid #1E2633;
+  background: rgba(14, 20, 30, 0.96);
+}
+
+.subnav a,
+.subnav span,
+.subnav strong {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #8E9AAF;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.subnav strong {
+  background: #F4C430;
+  color: #0B0F17;
+}
+
+.subnav a:hover {
+  color: #F4C430;
+}
+
+.hero,
+.statsBar,
+.panel,
+.quickBuildPanel,
+.courseBanner,
+.guideBlock,
+.buildGrid,
+.advancedBuild,
+.emptyState,
+.loading {
+  width: min(1240px, 100%);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr) minmax(320px, 1.4fr);
+  align-items: center;
+  gap: 22px;
+  min-height: 140px;
+  overflow: hidden;
+  padding: 22px 28px;
+  border: 1px solid #1B2635;
+  border-radius: 7px;
+  background: #111821;
+}
+
+.hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  content: '';
+  background-image: linear-gradient(90deg, #111821 0%, rgba(17, 24, 33, 0.86) 36%, rgba(17, 24, 33, 0.55) 100%), var(--hero-image);
+  background-position: center;
+  background-size: cover;
+  filter: saturate(0.95);
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: linear-gradient(90deg, rgba(8, 13, 20, 0.16), rgba(8, 13, 20, 0.82));
+}
+
+.avatarWrap {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  padding: 5px;
+  border: 4px solid #D98825;
+  border-radius: 50%;
+  background: #0B111B;
+}
+
+.avatarWrap img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.tierBadge {
+  position: absolute;
+  top: 42px;
+  left: -24px;
+  display: grid;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  border-radius: 6px;
+  background: #FF9A27;
+  color: #07101A;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.hero h1 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 28px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  color: #F0B43C;
+}
+
+.hero p {
+  margin: 6px 0 0;
+  color: #D5DCE9;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.roleIcons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.roleIcons span {
+  padding: 5px 8px;
+  border: 1px solid #344258;
+  border-radius: 4px;
+  background: rgba(11, 17, 27, 0.8);
+  color: #D5DCE9;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.heroCopy {
+  justify-self: end;
+  max-width: 620px;
+}
+
+.heroCopy strong,
+.panelHeader h2,
+.buildCard h2,
+.priorityCard h2,
+.skillPath h2 {
+  color: #F0B43C;
+  font-size: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.statsBar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid #886C35;
+  border-radius: 6px;
+  background: #101720;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  min-height: 58px;
+  border-right: 1px solid rgba(136, 108, 53, 0.35);
+}
+
+.stat:last-child {
+  border-right: 0;
+}
+
+.stat strong {
+  color: #FFFFFF;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.stat span {
+  color: #D5DCE9;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.panel {
+  margin-top: 36px;
+  padding: 18px;
+  border: 1px solid #1F2A3A;
+  border-radius: 8px;
+  background: #111821;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.panelHeader h2,
+.panelHeader span,
+.buildCard h2,
+.priorityCard h2,
+.skillPath h2 {
+  margin: 0;
+}
+
+.panelHeader span {
+  color: #758198;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.iconRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.iconRow img,
+.spellPriority img {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #3A4658;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.runeLayout {
+  display: grid;
+  grid-template-columns: minmax(380px, 1fr) 1fr;
+  gap: 24px;
+}
+
+.runeBoard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  min-height: 310px;
+  padding: 22px;
+  border: 1px solid #243145;
+  border-radius: 8px;
+  background: #121A25;
+}
+
+.runeBoard h3 {
+  margin: 0 0 16px;
+  color: #D7A845;
+  font-size: 15px;
+}
+
+.runeBoard h3 span {
+  margin-left: 5px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: #D7A845;
+  color: #0B1018;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.runeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  gap: 18px;
+}
+
+.runeGrid span {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid #243145;
+  border-radius: 50%;
+  background: #0D131D;
+  color: #606B7D;
+  font-size: 10px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.activeRune {
+  border-color: #D7A845 !important;
+  color: #F5D078 !important;
+  box-shadow: 0 0 0 2px rgba(215, 168, 69, 0.18);
+}
+
+.activeRuneBlue {
+  border-color: #34C7D8 !important;
+  color: #65E5EF !important;
+  box-shadow: 0 0 0 2px rgba(52, 199, 216, 0.18);
+}
+
+.explainStack {
+  display: grid;
+  gap: 14px;
+}
+
+.explainStack article {
+  padding: 22px;
+  border: 1px solid #223047;
+  border-radius: 8px;
+  background: #131A24;
+}
+
+.explainStack h3 {
+  margin: 0 0 18px;
+  color: #FFFFFF;
+  font-size: 18px;
+}
+
+.explainStack p,
+.guideBlock p,
+.guideBlock li,
+.buildCard p,
+.advancedBuild p,
+.advancedBuild li,
+.emptyState p {
+  color: #CBD3E1;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.65;
+}
+
+.cardGrid,
+.miniGrid,
+.buildGrid,
+.quickBuildPanel {
+  display: grid;
+  gap: 12px;
+}
+
+.quickBuildPanel {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 18px;
+}
+
+.quickBuildPanel article {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 142px;
+  padding: 16px;
+  border: 1px solid #27354A;
+  border-radius: 8px;
+  background: #111821;
+}
+
+.quickBuildPanel span,
+.quickBuildPanel small {
+  color: #758198;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.quickBuildPanel h3 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 15px;
+  text-transform: uppercase;
+}
+
+.quickBuildPanel strong {
+  color: #FFFFFF;
+  font-size: 17px;
+}
+
+.courseBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-top: 28px;
+  padding: 24px 28px;
+  border: 1px solid #8B6D34;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(18, 26, 37, 0.96), rgba(18, 26, 37, 0.74)),
+    url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Caitlyn_2.jpg') right center / cover no-repeat,
+    #121A25;
+}
+
+.courseBanner span {
+  display: block;
+  color: #B971FF;
+  font-size: 28px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.courseBanner strong {
+  display: block;
+  max-width: 640px;
+  color: #FFFFFF;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.courseBanner p {
+  margin: 8px 0 0;
+  color: #D7DDE8;
+  font-weight: 700;
+}
+
+.courseBanner a {
+  flex: 0 0 auto;
+  padding: 13px 18px;
+  border: 1px solid #D5A84C;
+  border-radius: 6px;
+  background: rgba(213, 168, 76, 0.12);
+  color: #F4C430;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.cardGrid {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.miniGrid {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+}
+
+.matchupCard {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 16px 10px;
+  border: 1px solid #26344A;
+  border-radius: 7px;
+  background: #141B24;
+}
+
+.matchupCard img {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.matchupCard h4 {
+  margin: 4px 0 0;
+  color: #FFFFFF;
+  font-size: 14px;
+}
+
+.matchupCard strong {
+  color: #20D66B;
+  font-size: 18px;
+}
+
+.matchupCard span {
+  color: #707B90;
+  font-size: 11px;
+}
+
+.bad strong {
+  color: #FF5757;
+}
+
+.bad {
+  border-color: rgba(255, 87, 87, 0.24);
+}
+
+.good {
+  border-color: rgba(32, 214, 107, 0.18);
+}
+
+.splitPanel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.splitPanel p {
+  margin: 6px 0 0;
+  color: #778398;
+}
+
+.redTitle,
+.greenTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.redTitle {
+  color: #FF5757;
+}
+
+.greenTitle {
+  color: #20D66B;
+}
+
+.sectionDivider {
+  width: min(1120px, 100%);
+  margin: 34px auto 24px;
+  color: #F0B43C;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.skillPanel {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 18px;
+}
+
+.priorityCard,
+.skillPath {
+  padding: 18px;
+  border: 1px solid #243145;
+  border-radius: 8px;
+  background: #121A25;
+}
+
+.spellPriority {
+  display: flex;
+  gap: 10px;
+  margin: 28px 0 20px;
+}
+
+.priorityCard strong {
+  display: block;
+  color: #FFFFFF;
+  font-size: 23px;
+  text-align: center;
+}
+
+.priorityCard span,
+.skillPath h2 span {
+  color: #778398;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.skillRow {
+  display: grid;
+  grid-template-columns: 36px 24px 170px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.skillRow img {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+}
+
+.skillRow p {
+  margin: 0;
+  color: #B9C4D4;
+  font-weight: 800;
+}
+
+.skillRow > span {
+  color: #6AD4F8;
+  font-weight: 900;
+}
+
+.skillRow div {
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 4px;
+}
+
+.skillRow b {
+  display: grid;
+  min-width: 22px;
+  height: 24px;
+  place-items: center;
+  border-radius: 4px;
+  background: #172137;
+  color: #7B8799;
+  font-size: 11px;
+}
+
+.levelActive {
+  background: #2D3448 !important;
+  color: #F0B43C !important;
+}
+
+.guideBlock {
+  margin-top: 20px;
+  overflow: hidden;
+  border: 1px solid #8B6D34;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(18, 26, 37, 0.98) 0%, rgba(18, 26, 37, 0.92) 58%, rgba(18, 26, 37, 0.62) 100%),
+    url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Caitlyn_1.jpg') right center / contain no-repeat,
+    #121A25;
+}
+
+.guideBlock > div:not(.guideTabs) {
+  max-width: 760px;
+  padding: 30px;
+}
+
+.guideTabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 14px 18px 0;
+}
+
+.guideTabs button {
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid #28364B;
+  border-radius: 6px;
+  background: #121A25;
+  color: #BFC8D7;
+  font-size: 12px;
+  font-weight: 900;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.guideTabs button:first-child {
+  border-color: #D5A84C;
+  background: rgba(213, 168, 76, 0.14);
+  color: #F4C430;
+}
+
+.guideBlock img {
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+}
+
+.guideBlock h2 {
+  margin: 14px 0 18px;
+  color: #FFFFFF;
+  text-transform: uppercase;
+}
+
+.guideBlock li {
+  margin-bottom: 10px;
+}
+
+.buildGrid {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.buildCard {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-height: 270px;
+  padding: 22px;
+  border: 1px solid #28364B;
+  border-radius: 8px;
+  background: #121A25;
+}
+
+.buildCard > span {
+  color: #778398;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.buildCard strong {
+  color: #FFFFFF;
+  font-size: 16px;
+}
+
+.advancedBuild {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  margin-top: 20px;
+  overflow: hidden;
+  border: 1px solid #28364B;
+  border-radius: 8px;
+  background: #111821;
+}
+
+.advancedBuild aside,
+.advancedBuild article {
+  padding: 24px;
+}
+
+.advancedBuild aside {
+  border-right: 1px solid #1F2A3A;
+  background: rgba(10, 16, 25, 0.4);
+}
+
+.advancedBuild h2,
+.advancedBuild h3 {
+  margin: 0 0 18px;
+  color: #FFFFFF;
+}
+
+.advancedBuild h2 {
+  color: #F4C430;
+  font-size: 17px;
+}
+
+.advancedBuild h3 {
+  text-transform: uppercase;
+}
+
+.advancedBuild ul {
+  margin: 18px 0 0;
+  padding-left: 18px;
+}
+
+.emptyState,
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 60px);
+}
+
+.emptyState {
+  grid-template-columns: 180px minmax(0, 520px);
+  gap: 28px;
+}
+
+.emptyState img {
+  width: 180px;
+  height: 180px;
+  border: 3px solid #C89B3C;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.emptyState span {
+  color: #C89B3C;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.emptyState h1 {
+  margin: 8px 0;
+  font-size: 46px;
+}
+
+.emptyState a {
+  display: inline-flex;
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #C89B3C;
+  color: #0A0E1A;
+  font-weight: 900;
+}
+
+.loading {
+  color: #C89B3C;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .runeLayout,
+  .splitPanel,
+  .skillPanel,
+  .buildGrid,
+  .quickBuildPanel,
+  .advancedBuild {
+    grid-template-columns: 1fr;
+  }
+
+  .statsBar,
+  .cardGrid,
+  .guideTabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .miniGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .heroCopy {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .subnav {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  .hero,
+  .panel,
+  .guideBlock > div:not(.guideTabs) {
+    padding: 18px;
+  }
+
+  .statsBar,
+  .cardGrid,
+  .miniGrid,
+  .runeBoard,
+  .guideTabs,
+  .emptyState {
+    grid-template-columns: 1fr;
+  }
+
+  .courseBanner {
+    display: grid;
+  }
+
+  .stat {
+    justify-content: flex-start;
+    padding-left: 18px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(136, 108, 53, 0.35);
+  }
+
+  .runeGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .skillRow {
+    grid-template-columns: 32px 24px 1fr;
+  }
+
+  .skillRow div {
+    grid-column: 1 / -1;
+  }
+}

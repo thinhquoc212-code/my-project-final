@@ -1,0 +1,395 @@
+.page {
+  min-height: 100vh;
+  background: #0F0F0F;
+  color: #FFF6DF;
+  padding: 40px 20px 72px;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.container > h1 {
+  margin: 0 0 32px;
+  color: #FFD700;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-size: 48px;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+}
+
+.formCard,
+.summary {
+  border: 1px solid rgba(153, 144, 119, 0.32);
+  border-radius: 8px;
+  background: #1B1B1B;
+}
+
+.formCard {
+  display: grid;
+  padding: 28px;
+}
+
+.formCard h2,
+.summary h2 {
+  margin: 0 0 16px;
+  color: #00E3FD;
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.methods button {
+  border: 1px solid rgba(153, 144, 119, 0.3);
+  border-radius: 4px;
+  background: #20201F;
+  color: #FFF6DF;
+  cursor: pointer;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.methods .activeMethod {
+  border: 2px solid #FFD700;
+  background: rgba(255, 215, 0, 0.12);
+}
+
+.divider {
+  height: 1px;
+  margin: 24px 0;
+  background: rgba(153, 144, 119, 0.24);
+}
+
+.demoNote {
+  margin: 0 0 16px;
+  color: #EF4444;
+  font-style: italic;
+}
+
+.inputGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.inputGrid label {
+  display: grid;
+  gap: 8px;
+  color: #8B9BB4;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.inputGrid input {
+  height: 48px;
+  border: 1px solid rgba(153, 144, 119, 0.3);
+  border-radius: 4px;
+  background: #10100F;
+  color: #FFF6DF;
+  padding: 0 16px;
+  font-size: 15px;
+  outline: none;
+}
+
+.inputGrid input:focus {
+  border-color: #00E3FD;
+}
+
+.payButton {
+  width: 100%;
+  height: 56px;
+  border: 0;
+  border-radius: 4px;
+  background: #FFD700;
+  color: #151100;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.payButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.formCard > small {
+  margin-top: 12px;
+  color: #8B9BB4;
+  text-align: center;
+}
+
+.summary {
+  position: sticky;
+  top: 80px;
+  padding: 24px;
+}
+
+.summary h2 {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2A3050;
+  color: #FFFFFF;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.courseRow {
+  display: flex;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.courseRow img {
+  width: 80px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.courseRow div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.courseRow strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 14px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.courseRow span {
+  color: #8B9BB4;
+  font-size: 12px;
+}
+
+.courseRow em {
+  justify-self: start;
+  border-radius: 4px;
+  background: rgba(200, 155, 60, 0.12);
+  color: #C89B3C;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-style: normal;
+  text-transform: capitalize;
+}
+
+.orderRows {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.orderRows p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: #8B9BB4;
+}
+
+.orderRows b {
+  color: #FFFFFF;
+}
+
+.voucherBox {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #2A3050;
+  border-radius: 10px;
+  background: #111827;
+}
+
+.voucherBox label {
+  color: #8B9BB4;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.voucherBox div {
+  display: flex;
+  gap: 8px;
+}
+
+.voucherBox input {
+  min-width: 0;
+  flex: 1;
+  height: 38px;
+  border: 1px solid #2A3050;
+  border-radius: 8px;
+  background: #252D3D;
+  color: #FFFFFF;
+  padding: 0 10px;
+}
+
+.voucherBox button {
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: #C89B3C;
+  color: #0A0E1A;
+  font-weight: 800;
+}
+
+.voucherBox small {
+  color: #22C55E;
+  font-weight: 700;
+}
+
+.orderRows .total {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #2A3050;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.orderRows .total b {
+  color: #C89B3C;
+  font-size: 20px;
+}
+
+.summary ul {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  color: #22C55E;
+  font-size: 13px;
+  list-style: none;
+}
+
+.modalOverlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.successModal {
+  width: min(480px, calc(100vw - 32px));
+  padding: 48px;
+  border: 2px solid #22C55E;
+  border-radius: 20px;
+  background: #1A1F2E;
+  text-align: center;
+  animation: modalIn 0.3s ease;
+}
+
+.successModal > span {
+  display: grid;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  place-items: center;
+  border: 2px solid #22C55E;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.15);
+  color: #22C55E;
+  font-size: 40px;
+  font-weight: 900;
+}
+
+.successModal h2 {
+  margin: 20px 0 8px;
+}
+
+.successModal > p {
+  color: #8B9BB4;
+}
+
+.successModal div {
+  margin: 20px 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: #252D3D;
+  text-align: left;
+}
+
+.successModal button {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: #C89B3C;
+  color: #0A0E1A;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.successModal .secondaryButton {
+  height: 44px;
+  margin-top: 10px;
+  border: 1px solid #2A3050;
+  background: transparent;
+  color: #8B9BB4;
+}
+
+.skeleton {
+  max-width: 960px;
+  min-height: 560px;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: #1A1F2E;
+  animation: pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 24px 16px 56px;
+  }
+
+  .grid,
+  .inputGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    position: static;
+  }
+
+  .successModal {
+    padding: 32px 20px;
+  }
+}

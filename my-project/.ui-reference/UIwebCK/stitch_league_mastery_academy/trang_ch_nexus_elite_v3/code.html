@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Elite - Làm chủ Đấu Trường Công Lý</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#ffe16d",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary": "#fff6df",
+                        "on-background": "#e5e2e1",
+                        "tertiary-container": "#ffcecc",
+                        "surface-container": "#20201f",
+                        "tertiary-fixed-dim": "#ffb3b0",
+                        "error": "#ffb4ab",
+                        "hextech-blue": "#0AC8B9",
+                        "secondary-fixed-dim": "#00daf3",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "primary-container": "#ffd700",
+                        "on-tertiary-fixed-variant": "#93001a",
+                        "surface-container-low": "#1b1b1b",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-container": "#00e3fd",
+                        "surface-tint": "#e9c400",
+                        "surface-variant": "#353535",
+                        "secondary": "#bdf4ff",
+                        "on-primary-fixed": "#221b00",
+                        "on-secondary-container": "#00616d",
+                        "on-primary": "#3a3000",
+                        "surface-container-high": "#2a2a2a",
+                        "outline": "#999077",
+                        "surface-deep": "#0F0F0F",
+                        "on-primary-container": "#705e00",
+                        "on-tertiary": "#680010",
+                        "background": "#131313",
+                        "on-surface-variant": "#d0c6ab",
+                        "primary-fixed-dim": "#e9c400",
+                        "on-tertiary-fixed": "#410006",
+                        "surface-bright": "#252525",
+                        "inverse-on-surface": "#313030",
+                        "void-purple": "#8A2BE2",
+                        "tertiary": "#fff4f2",
+                        "inverse-primary": "#705d00",
+                        "on-primary-fixed-variant": "#544600",
+                        "secondary-fixed": "#9cf0ff",
+                        "on-surface": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-error": "#690005",
+                        "outline-variant": "#4d4732",
+                        "surface-container-highest": "#353535",
+                        "on-secondary-fixed": "#001f24",
+                        "on-tertiary-container": "#b91e2d",
+                        "on-secondary": "#00363d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px",
+                        "section-gap": "80px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["Anton"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-xl": ["Anton"],
+                        "headline-lg": ["Anton"],
+                        "headline-lg-mobile": ["Anton"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hextech-glow:hover {
+            box-shadow: 0px 0px 25px rgba(10, 200, 185, 0.4);
+        }
+        .gold-glow:hover {
+            box-shadow: 0px 0px 25px rgba(255, 215, 0, 0.5);
+        }
+        .diagonal-bg {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="docked full-width top-0 z-50 sticky bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-md shadow-hextech-blue/10">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-headline-lg text-headline-lg text-primary-container tracking-tighter italic" href="#">NEXUS ELITE</a>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Giới thiệu</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Khóa học</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Blog</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center px-6 py-2.5 font-label-caps text-label-caps text-on-primary-container bg-primary-container rounded-sm gold-glow active:scale-95 transition-all">
+                Đăng nhập
+            </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full min-h-[85vh] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="ADC Essentials Banner" class="w-full h-full object-cover opacity-60 brightness-75" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVqT1ZRGidWqJ9PUBTQtzPMu6jU2wFMteH-52KxPkEEGeTb2Hlg-EzrYcrj2TgKxJYQy0_yRc7mC12xocmoAhlkkuk4_uOSDAJNVlAC7r-dejcY46cX-dSvJzaUknpcwBos-eUMaWdqNkr-vo5en35qmH5z2bNbaa2KIYGVXCePtQ870PQrrXoX-xQXqeDELA4wT3GanmEDjfmy1nnbDqXocT1d9KUK6lfom7tLFHqEuygNUmjvxVawjhGgVNgAp6Lz6j2CRfnd5E"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-deep via-surface/60 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<div class="flex flex-col justify-center space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-void-purple/20 border border-void-purple/50 rounded-full w-fit">
+<span class="w-2 h-2 rounded-full bg-void-purple animate-pulse"></span>
+<span class="font-label-caps text-[10px] text-void-purple uppercase">Mùa giải 16 mới nhất</span>
+</div>
+<h1 class="font-display-lg text-display-lg uppercase italic leading-none">
+                Làm chủ <br/>
+<span class="text-primary-container">Đấu Trường Công Lý</span> <br/>
+                Leo Rank Thần Tốc
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                Hệ thống bài giảng chuyên sâu từ các cao thủ Thách Đấu. Nexus Elite cung cấp lộ trình cá nhân hóa giúp bạn bứt phá kỹ năng chỉ sau 2 tuần.
+            </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="group flex items-center gap-3 bg-primary-container text-on-primary-container px-8 py-4 font-headline-lg text-headline-lg rounded shadow-xl gold-glow transition-all active:scale-95">
+                    KHÁM PHÁ NGAY
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="flex items-center gap-2 border-2 border-hextech-blue text-hextech-blue px-8 py-4 font-headline-lg text-headline-lg rounded hextech-glow transition-all">
+                    XEM DEMO
+                </button>
+</div>
+</div>
+</div>
+</header>
+<!-- Featured Courses Section -->
+<section class="py-section-gap max-w-container-max mx-auto px-margin-desktop">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-xl text-headline-xl italic uppercase text-primary">Khóa học nổi bật</h2>
+<div class="h-1 w-24 bg-primary-container mt-2"></div>
+</div>
+<a class="font-label-caps text-label-caps text-hextech-blue hover:underline flex items-center gap-1" href="#">
+            Xem tất cả khóa học <span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Course Card 1 -->
+<div class="group relative bg-surface-container-low border border-outline-variant rounded overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-secondary shadow-lg">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A professional League of Legends educational thumbnail focusing on lane wave management, showing minions clashing in the middle of a lane with strategic overlay graphics and glowing blue crystalline elements." src="https://lh3.googleusercontent.com/aida/AP1WRLukE6o0VClU_9aFkkZZpP64fUw4tdfNLUbDd8gvlqQ_ssB9fVH86jSPEiyNA9-5jE8jQazyWU4ujOvsRQMEDQlGR9wRoY3Qphp9RLDzNh87kGrkLuhPI5XSjeUGEcloPYUchxNXb3oijW4v8FsP9ZqwZ6pw_M6SnEqiccWn78awByEPD1T4z0lkDPdvqNOiOlo7F700HZ4maBn-MC8kLrshaNIgMzN9cP8xnUWhqWusN5hw1_1ll2TW8w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-transparent to-transparent opacity-60"></div>
+<div class="absolute top-2 right-2 px-2 py-1 bg-surface-deep/80 backdrop-blur rounded font-label-caps text-[10px] text-hextech-blue border border-hextech-blue/30">PREMIUM</div>
+</div>
+<div class="p-5">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-hextech-blue"></span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">SEASON 16 • MASTER CLASS</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg uppercase mb-4 leading-tight group-hover:text-primary-container transition-colors">Kiểm soát lính nâng cao</h3>
+<div class="flex items-center justify-between mt-6">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">person</span>
+</div>
+<span class="text-xs font-bold text-on-surface">Coach Ruler</span>
+</div>
+<span class="font-label-caps text-secondary text-xs">24 BÀI HỌC</span>
+</div>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="group relative bg-surface-container-low border border-outline-variant rounded overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-secondary shadow-lg">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A stylized digital illustration of a glowing yellow ward item from League of Legends placed in a mystical forest area, with visual indicators of vision radius and sparkling hextech magical particles." src="https://lh3.googleusercontent.com/aida/ADBb0uitzmdC-W-b2T2eh4QAWPFaZVC-BU44lNsVnOEn7oZR7CoD-qT_1l3NuHRpnqtm8jEqMNpmi_AiqDB5js1P88l8setgdrf0DU3EcHJBytwMTBMsckpgIapZl717gDcYeJB2AHwPxURWeJHJnP0QJnVyGmCZW3UeUqJxmQ-wTpxBLgchlb2Yv6FjzkowDoCcAGRZwdFXShJ1mi9hKAKtZSXVV1SkqYeFDPZqdtLVBf8epDG5fZewjIS1Zzc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-transparent to-transparent opacity-60"></div>
+</div>
+<div class="p-5">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">PRO GUIDE • VISION</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg uppercase mb-4 leading-tight group-hover:text-primary-container transition-colors">Tầm nhìn &amp; Phán đoán</h3>
+<div class="flex items-center justify-between mt-6">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">person</span>
+</div>
+<span class="text-xs font-bold text-on-surface">Coach Keria</span>
+</div>
+<span class="font-label-caps text-secondary text-xs">18 BÀI HỌC</span>
+</div>
+</div>
+</div>
+<!-- Course Card 3 -->
+<div class="group relative bg-surface-container-low border border-outline-variant rounded overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-secondary shadow-lg">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida/ADBb0ugXib5ZKCgKlyr_-CT5bSruv1FcB8gYV1tV4ITpBfCIXmRN6ill1F-rmtUA_fypSTlbvo3SX_NgNG_Tfpp_toQt0GFBr-3z5mO8AOvAVlRnxSr_Eoc7OhWrzDuZ_ahXMzrbM0YsH7LGWUGert4GZNLyAfeZsdyLy54MuoR-RHU2fwj5SZDzVsMMHsnie31TmuboUi1n5vQsKJO5A4biVesaRA5jpcTP69ucFUSWCz7FLvjti8p2jrZrOQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-transparent to-transparent opacity-60"></div>
+<div class="absolute top-2 right-2 px-2 py-1 bg-void-purple/80 backdrop-blur rounded font-label-caps text-[10px] text-white border border-white/20">NEW</div>
+</div>
+<div class="p-5">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-void-purple"></span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">META UPDATE • PATCH 14.x</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg uppercase mb-4 leading-tight group-hover:text-primary-container transition-colors">Macro Thách Đấu</h3>
+<div class="flex items-center justify-between mt-6">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">person</span>
+</div>
+<span class="text-xs font-bold text-on-surface">Coach ShowMaker</span>
+</div>
+<span class="font-label-caps text-secondary text-xs">32 BÀI HỌC</span>
+</div>
+</div>
+</div>
+<!-- Course Card 4 -->
+<div class="group relative bg-surface-container-low border border-outline-variant rounded overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-secondary shadow-lg">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida/ADBb0uhKWqIyUdGB4LF04ij-y-pm-8QbBKTH8m5qirxxhH3OfFrjLMnWc51aMNDeGJdten9fZBUZdCHvjkEN8ZKZ9RPEmVRzN72QuxxQ3YxZn0Xx4C9B1zLXLY7z0Efht9klS25f9OUPeXp4gTvEe90nEz-t2eH73wdA_-O5erizEgYS9Huz4vsAF5yXve2ca4C9UhyxUZGfymil53kliDW-mbzynLtpXFMUifyIp1NpPVpo_5zrdv7s1IVAEw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-transparent to-transparent opacity-60"></div>
+</div>
+<div class="p-5">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">MECHANICS • SKILL CAP</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg uppercase mb-4 leading-tight group-hover:text-primary-container transition-colors">Kỹ năng &amp; Phản xạ</h3>
+<div class="flex items-center justify-between mt-6">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">person</span>
+</div>
+<span class="text-xs font-bold text-on-surface">Coach Chovy</span>
+</div>
+<span class="font-label-caps text-secondary text-xs">20 BÀI HỌC</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Meta Champions Section -->
+<section class="bg-surface-bright py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-xl text-headline-xl italic uppercase text-primary-container">Tướng Tiêu Điểm Meta</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Dựa trên dữ liệu phân tích từ bậc Thách Đấu tại máy chủ Hàn Quốc</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-6">
+<!-- Champion 1 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded group hover:border-hextech-blue transition-all cursor-pointer">
+<div class="relative overflow-hidden mb-4 rounded-sm">
+<img class="w-full h-48 object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A cinematic splash art of the League of Legends champion Jhin, appearing elegant and mysterious with his signature mask and elaborate firearm." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO6D514iMD_h5MJUZUArsyhI5pzYA9NfJGosRNk1Oe3PKzi7UzAOSHOx1AuuKrHB2C1vCYwIZnPDHZi54p7R-q0_NL1rXUZEQq53bvitjFrqaUS8Ld07T4Cmrj6JLo8gScRyk5b_nTFZ0qKlOGUgV5c5aLzzoz36HVD61fcWwAlf79E435ZwxBST3-CZgqCrygvATvdpEGmFmppIwRjd_55X6eWhzxlFAab1bv_vq1XBGik4cBQMm2-KpkfKfErga-Q3pMWPq6PpU"/>
+<div class="absolute bottom-0 right-0 p-1 bg-surface-deep px-2">
+<span class="font-label-caps text-[10px] text-primary-container italic">S-TIER</span>
+</div>
+</div>
+<h4 class="font-headline-lg text-headline-lg uppercase">JHIN</h4>
+<span class="text-xs font-label-caps text-on-surface-variant">XẠ THỦ / ĐƯỜNG DƯỚI</span>
+</div>
+<!-- Champion 2 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded group hover:border-hextech-blue transition-all cursor-pointer">
+<div class="relative overflow-hidden mb-4 rounded-sm">
+<img class="w-full h-48 object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="High-fidelity cinematic artwork of LeBlanc from League of Legends, looking deceptive and powerful with her magical staff." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbIVIwITzrBHWHpRN1P8gAvm79Ct5pOoXpqg2arfd7oZJDKXaSB9vK0lxW8xkLDqe_idsPSdI7j0-aAt2xYdzoiM3hSAkjTk-IzM3i6r9rWZ7d1u1HhcAmF0dFXBkZrGoEcIDqvBwEsQC98lrumHWSW5e_Dy2LgALJvAT8DRkGiGb-MaKZ-GHk_nmK4uB7qFWv4gL56git3qnEX97XDU4Bog0QPrt_7Xca5tJaJwyEAH-3HwgptGJULx_GsNrBTiOz82FHqeLBzFE"/>
+<div class="absolute bottom-0 right-0 p-1 bg-surface-deep px-2">
+<span class="font-label-caps text-[10px] text-primary-container italic">S-TIER</span>
+</div>
+</div>
+<h4 class="font-headline-lg text-headline-lg uppercase">LEBLANC</h4>
+<span class="text-xs font-label-caps text-on-surface-variant">SÁT THỦ / ĐƯỜNG GIỮA</span>
+</div>
+<!-- Champion 3 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded group hover:border-hextech-blue transition-all cursor-pointer">
+<div class="relative overflow-hidden mb-4 rounded-sm">
+<img class="w-full h-48 object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Dynamic action illustration of Lee Sin from League of Legends performing a martial arts kick." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqBWIgXsW08xmLlS_lAYyd1N-QxuF6nG534MKZTAXxBilQObbrWaXM1TCwu3oBO2Ttu6iLmn3Z8gFwd6iZW-N2_7bT1-22DC5YX9Ql-JL7a66CHjgP9aeRJY27JscRlb-RX_syUzGu6XKMcGCJMdMZNsB-t8dUu2uuZxRjJyfXr6iHDLUUfuWP93gliaAvCjGH4j73MRjp4lldAaZeBJUBmtUPI8qh-Bm5M9a7PnQMJbjRMcWaK8xjtEABZsYyFWkIkCDfJ0sb8LM"/>
+<div class="absolute bottom-0 right-0 p-1 bg-surface-deep px-2">
+<span class="font-label-caps text-[10px] text-primary-container italic">A-TIER</span>
+</div>
+</div>
+<h4 class="font-headline-lg text-headline-lg uppercase">LEE SIN</h4>
+<span class="text-xs font-label-caps text-on-surface-variant">ĐẤU SĨ / ĐI RỪNG</span>
+</div>
+<!-- Champion 4 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded group hover:border-hextech-blue transition-all cursor-pointer">
+<div class="relative overflow-hidden mb-4 rounded-sm">
+<img class="w-full h-48 object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Powerful and imposing splash art of the League of Legends champion K'Sante." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIoDhg1Amk6FbiDVM-2PayexyHyyuhPxLcJi6aus-3us2YB3RXa_s8a9PQo4QVYsb3qWMPwlPExmzez3AntNGzceve0udlgHoBJwXSV3JSav4z63yhuR_Rq9zPOKi4ZFd8uh5X0hqZlXi86LQPUKRqMoCw2z_7ZAV6pQmwMSCUFHYSYOgGUc3mwZZfcchL-w2i9BS-JfoTOwSI6-tPAO6Q2X0NxFf-QKPdordwC63vVUuoBZg4UQp4vnnqwDC7IU_W8Zc1v_vL7vU"/>
+<div class="absolute bottom-0 right-0 p-1 bg-surface-deep px-2">
+<span class="font-label-caps text-[10px] text-primary-container italic">GOD-TIER</span>
+</div>
+</div>
+<h4 class="font-headline-lg text-headline-lg uppercase">K'SANTE</h4>
+<span class="text-xs font-label-caps text-on-surface-variant">ĐỠ ĐÒN / ĐƯỜNG TRÊN</span>
+</div>
+<!-- Champion 5 -->
+<div class="bg-surface-container border border-outline-variant p-4 rounded group hover:border-hextech-blue transition-all cursor-pointer">
+<div class="relative overflow-hidden mb-4 rounded-sm">
+<img class="w-full h-48 object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Ghostly and terrifying splash art of Thresh from League of Legends." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0Y99VSY_Cqk-OZMGbXzw_ABGvJhJWdM1lu8NjifGGyxGVHQQVTbXZUGcpIslrR8HqUcwCpz-KJyc2tEbMITVFzy5KkLnBmmAEXP458wF1oItjh2M7b3OwywxATkwru33kfg0VIYVR8kXYbFCPkZiZoXNF-Xmp-j8Ig1fmPl_M3ezjoJt7QdUVPJgMAc31EzTk0FKmNzyd9RXUb_RgMZ1wqW4TpzhNo4XGy0HlurZFO4e372GBsM6JMZiORlft_dy6wXriF8IYVRg"/>
+<div class="absolute bottom-0 right-0 p-1 bg-surface-deep px-2">
+<span class="font-label-caps text-[10px] text-primary-container italic">S-TIER</span>
+</div>
+</div>
+<h4 class="font-headline-lg text-headline-lg uppercase">THRESH</h4>
+<span class="text-xs font-label-caps text-on-surface-variant">HỖ TRỢ / ĐƯỜNG DƯỚI</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us Section -->
+<section class="py-section-gap max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="relative">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-hextech-blue/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -right-10 w-60 h-60 bg-primary-container/10 rounded-full blur-3xl"></div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container p-8 rounded-lg border-l-4 border-hextech-blue shadow-2xl">
+<span class="material-symbols-outlined text-hextech-blue text-4xl mb-4" data-weight="fill">verified</span>
+<h4 class="font-headline-lg text-headline-lg uppercase mb-2">Giảng viên Chuyên Nghiệp</h4>
+<p class="text-on-surface-variant text-sm">Học trực tiếp từ các cựu tuyển thủ và HLV hàng đầu từ VCS, LCK.</p>
+</div>
+<div class="bg-surface-container p-8 rounded-lg border-l-4 border-primary-container mt-12 shadow-2xl">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-4" data-weight="fill">route</span>
+<h4 class="font-headline-lg text-headline-lg uppercase mb-2">Lộ trình bài bản</h4>
+<p class="text-on-surface-variant text-sm">Từ cơ bản đến nâng cao, được tinh chỉnh theo trình độ hiện tại của bạn.</p>
+</div>
+<div class="bg-surface-container p-8 rounded-lg border-l-4 border-void-purple shadow-2xl">
+<span class="material-symbols-outlined text-void-purple text-4xl mb-4" data-weight="fill">analytics</span>
+<h4 class="font-headline-lg text-headline-lg uppercase mb-2">Phân tích chuyên sâu</h4>
+<p class="text-on-surface-variant text-sm">Phân tích Replay chi tiết từng pha xử lý để tìm ra lỗi sai cốt lõi.</p>
+</div>
+<div class="bg-surface-container p-8 rounded-lg border-l-4 border-secondary mt-12 shadow-2xl">
+<span class="material-symbols-outlined text-secondary text-4xl mb-4" data-weight="fill">update</span>
+<h4 class="font-headline-lg text-headline-lg uppercase mb-2">Cập nhật liên tục</h4>
+<p class="text-on-surface-variant text-sm">Nội dung bài giảng được cập nhật ngay khi Riot thay đổi Meta.</p>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<h2 class="font-headline-xl text-headline-xl italic uppercase leading-tight">Tại sao nên chọn <br/> <span class="text-primary-container">Nexus Elite?</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                Chúng tôi không chỉ dạy bạn cách chơi, chúng tôi dạy bạn cách chiến thắng. Nexus Elite là hệ sinh thái đào tạo LMHT chuyên nghiệp nhất khu vực.
+            </p>
+<ul class="space-y-4">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-hextech-blue mt-1">check_circle</span>
+<div>
+<strong class="text-on-surface block">Tiết kiệm thời gian</strong>
+<p class="text-sm text-on-surface-variant">Học trong 15 phút, áp dụng ngay vào trận đấu tiếp theo.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-hextech-blue mt-1">check_circle</span>
+<div>
+<strong class="text-on-surface block">Blog kiến thức đa dạng</strong>
+<p class="text-sm text-on-surface-variant">Cập nhật tin tức meta và hướng dẫn chi tiết từ đội ngũ chuyên gia.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-hextech-blue mt-1">check_circle</span>
+<div>
+<strong class="text-on-surface block">Cam kết kết quả</strong>
+<p class="text-sm text-on-surface-variant">Hoàn tiền 100% nếu trình độ không cải thiện sau khi hoàn thành khóa học.</p>
+</div>
+</li>
+</ul>
+<button class="bg-secondary-container text-on-secondary-container px-10 py-4 font-headline-lg text-headline-lg rounded hextech-glow transition-all active:scale-95">
+                THAM GIA NGAY BÂY GIỜ
+            </button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="full-width mt-section-gap bg-surface-deep dark:bg-surface-container-lowest border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="flex flex-col gap-6">
+<div class="font-headline-xl text-headline-xl text-primary-fixed italic">NEXUS ELITE</div>
+<p class="text-on-surface-variant font-body-md">Nâng tầm kỹ năng, chinh phục đỉnh cao. Nền tảng học chơi LMHT hàng đầu Việt Nam.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded border border-outline-variant flex items-center justify-center hover:border-hextech-blue hover:text-hextech-blue transition-all" href="#">
+<i class="material-symbols-outlined">public</i>
+</a>
+<a class="w-10 h-10 rounded border border-outline-variant flex items-center justify-center hover:border-hextech-blue hover:text-hextech-blue transition-all" href="#">
+<i class="material-symbols-outlined">chat_bubble</i>
+</a>
+<a class="w-10 h-10 rounded border border-outline-variant flex items-center justify-center hover:border-hextech-blue hover:text-hextech-blue transition-all" href="#">
+<i class="material-symbols-outlined">smart_display</i>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-caps text-label-caps text-primary border-b border-primary-container pb-2 w-fit">KHÁM PHÁ</h5>
+<ul class="flex flex-col gap-3">
+<li><a class="text-on-surface-variant hover:text-hextech-blue transition-all underline decoration-transparent hover:decoration-hextech-blue" href="#">Giới thiệu</a></li>
+<li><a class="text-on-surface-variant hover:text-hextech-blue transition-all underline decoration-transparent hover:decoration-hextech-blue" href="#">Khóa học</a></li>
+<li><a class="text-on-surface-variant hover:text-hextech-blue transition-all underline decoration-transparent hover:decoration-hextech-blue" href="#">Blog</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-caps text-label-caps text-primary border-b border-primary-container pb-2 w-fit">HỖ TRỢ</h5>
+<ul class="flex flex-col gap-3">
+<li><a class="text-on-surface-variant hover:text-hextech-blue transition-all underline decoration-transparent hover:decoration-hextech-blue" href="#">Hỗ trợ học viên</a></li>
+<li><a class="text-on-surface-variant hover:text-hextech-blue transition-all underline decoration-transparent hover:decoration-hextech-blue" href="#">Đăng nhập</a></li>
+<li><a class="text-on-surface-variant hover:text-hextech-blue transition-all underline decoration-transparent hover:decoration-hextech-blue" href="#">Điều khoản dịch vụ</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-caps text-label-caps text-primary border-b border-primary-container pb-2 w-fit">TÀI KHOẢN</h5>
+<ul class="flex flex-col gap-3">
+<li><a class="text-on-surface-variant hover:text-hextech-blue transition-all underline decoration-transparent hover:decoration-hextech-blue" href="#">Quản lý tài khoản</a></li>
+<li><a class="text-on-surface-variant hover:text-hextech-blue transition-all underline decoration-transparent hover:decoration-hextech-blue" href="#">Đổi mật khẩu</a></li>
+<li><a class="text-on-surface-variant hover:text-hextech-blue transition-all underline decoration-transparent hover:decoration-hextech-blue" href="#">Về chúng tôi</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 py-6 px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-on-surface-variant font-label-caps">© 2024 Nexus Elite. All Rights Reserved. League of Legends is a trademark of Riot Games.</p>
+<div class="flex gap-4">
+<span class="text-[10px] font-label-caps text-on-surface-variant/50">MADE FOR CHAMPIONS</span>
+<span class="text-[10px] font-label-caps text-on-surface-variant/50">VCS SERVER</span>
+</div>
+</div>
+</footer>
+<script>
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('section, footer').forEach(el => {
+        el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+        observer.observe(el);
+    });
+</script>
+</body></html>

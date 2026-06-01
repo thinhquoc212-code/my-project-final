@@ -1,0 +1,88 @@
+
+> lol-academy-mvc@1.0.0 dev
+> concurrently "npm run server" "npm run client"
+
+[0] 
+[0] > lol-academy-mvc@1.0.0 server
+[0] > cd controller && node server.js
+[0] 
+[1] 
+[1] > lol-academy-mvc@1.0.0 client
+[1] > cd view && npm run dev
+[1] 
+[0] ◇ injected env (7) from ..\.env // tip: ⌁ auth for agents [www.vestauth.com]
+[0] node:internal/modules/cjs/loader:1503
+[0]   throw err;
+[0]   ^
+[0] 
+[0] Error: Cannot find module 'mysql2/promise'
+[0] Require stack:
+[0] - D:\tài liệu học tập\LTwebCk\my-project\model\db.js
+[0] - D:\tài liệu học tập\LTwebCk\my-project\model\Champion.js
+[0] - D:\tài liệu học tập\LTwebCk\my-project\controller\championController.js
+[0] - D:\tài liệu học tập\LTwebCk\my-project\controller\routes\championRoutes.js
+[0] - D:\tài liệu học tập\LTwebCk\my-project\controller\server.js
+[0]     at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+[0]     at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+[0]     at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+[0]     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+[0]     at Module._load (node:internal/modules/cjs/loader:1285:25)
+[0]     at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+[0]     at Module.require (node:internal/modules/cjs/loader:1600:12)
+[0]     at require (node:internal/modules/helpers:153:16)
+[0]     at Object.<anonymous> (D:\tài liệu học tập\LTwebCk\my-project\model\db.js:1:15)
+[0]     at Module._compile (node:internal/modules/cjs/loader:1854:14) {
+[0]   code: 'MODULE_NOT_FOUND',
+[0]   requireStack: [
+[0]     'D:\\tài liệu học tập\\LTwebCk\\my-project\\model\\db.js',
+[0]     'D:\\tài liệu học tập\\LTwebCk\\my-project\\model\\Champion.js',
+[0]     'D:\\tài liệu học tập\\LTwebCk\\my-project\\controller\\championController.js',
+[0]     'D:\\tài liệu học tập\\LTwebCk\\my-project\\controller\\routes\\championRoutes.js',
+[0]     'D:\\tài liệu học tập\\LTwebCk\\my-project\\controller\\server.js'
+[0]   ]
+[0] }
+[0] 
+[0] Node.js v24.16.0
+[0] npm run server exited with code 1
+[1] 
+[1] > lol-academy-view@1.0.0 dev
+[1] > vite --host 0.0.0.0
+[1] 
+[1] 
+[1]   [32m[1mVITE[22m v7.3.3[39m  [2mready in [0m[1m196[22m[2m[0m ms[22m
+[1] 
+[1]   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m3000[22m/[39m
+[1]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.1.41:[1m3000[22m/[39m
+[1] [2m10:07:15 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/champions/tierlist?lane=TOP[39m
+[1] AggregateError [ECONNREFUSED]: 
+[1]     at internalConnectMultiple (node:net:1193:18)
+[1]     at afterConnectMultiple (node:net:1783:7)
+[1] [2m10:07:15 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/champions/tierlist?lane=TOP[39m
+[1] AggregateError [ECONNREFUSED]: 
+[1]     at internalConnectMultiple (node:net:1193:18)
+[1]     at afterConnectMultiple (node:net:1783:7)
+[1] [2m10:10:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/HomePage.jsx[22m
+[1] node:internal/fs/watchers:321
+[1]     const error = new UVException({
+[1]                   ^
+[1] 
+[1] Error: EBUSY: resource busy or locked, watch 'D:\tài liệu học tập\LTwebCk\my-project\view\public\images\hero-bg.jpg'
+[1]     at FSWatcher.<computed> (node:internal/fs/watchers:321:19)
+[1]     at Object.watch (node:fs:2548:36)
+[1]     at createFsWatchInstance (file:///D:/t%C3%A0i%20li%E1%BB%87u%20h%E1%BB%8Dc%20t%E1%BA%ADp/LTwebCk/my-project/view/node_modules/vite/dist/node/chunks/config.js:12958:16)
+[1]     at setFsWatchListener (file:///D:/t%C3%A0i%20li%E1%BB%87u%20h%E1%BB%8Dc%20t%E1%BA%ADp/LTwebCk/my-project/view/node_modules/vite/dist/node/chunks/config.js:13000:14)
+[1]     at NodeFsHandler$1._watchWithNodeFs (file:///D:/t%C3%A0i%20li%E1%BB%87u%20h%E1%BB%8Dc%20t%E1%BA%ADp/LTwebCk/my-project/view/node_modules/vite/dist/node/chunks/config.js:13114:20)
+[1]     at NodeFsHandler$1._handleFile (file:///D:/t%C3%A0i%20li%E1%BB%87u%20h%E1%BB%8Dc%20t%E1%BA%ADp/LTwebCk/my-project/view/node_modules/vite/dist/node/chunks/config.js:13158:24)
+[1]     at NodeFsHandler$1._addToNodeFs (file:///D:/t%C3%A0i%20li%E1%BB%87u%20h%E1%BB%8Dc%20t%E1%BA%ADp/LTwebCk/my-project/view/node_modules/vite/dist/node/chunks/config.js:13332:26)
+[1] Emitted 'error' event on FSWatcher instance at:
+[1]     at FSWatcher._handleError (file:///D:/t%C3%A0i%20li%E1%BB%87u%20h%E1%BB%8Dc%20t%E1%BA%ADp/LTwebCk/my-project/view/node_modules/vite/dist/node/chunks/config.js:14133:148)
+[1]     at NodeFsHandler$1._addToNodeFs (file:///D:/t%C3%A0i%20li%E1%BB%87u%20h%E1%BB%8Dc%20t%E1%BA%ADp/LTwebCk/my-project/view/node_modules/vite/dist/node/chunks/config.js:13337:18) {
+[1]   errno: -4082,
+[1]   syscall: 'watch',
+[1]   code: 'EBUSY',
+[1]   path: 'D:\\tài liệu học tập\\LTwebCk\\my-project\\view\\public\\images\\hero-bg.jpg',
+[1]   filename: 'D:\\tài liệu học tập\\LTwebCk\\my-project\\view\\public\\images\\hero-bg.jpg'
+[1] }
+[1] 
+[1] Node.js v24.16.0
+[1] npm run client exited with code 1

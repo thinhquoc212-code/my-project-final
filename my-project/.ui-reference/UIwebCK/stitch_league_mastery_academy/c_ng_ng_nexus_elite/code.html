@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Elite | Cộng Đồng Cao Thủ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton:wght@100..900&amp;family=Hanken+Grotesk:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hextech-glow {
+            box-shadow: 0 0 15px rgba(10, 200, 185, 0.2);
+        }
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        .glass-panel {
+            background: rgba(27, 27, 27, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        body {
+            background-color: #0F0F0F;
+            color: #e5e2e1;
+            font-family: 'Hanken Grotesk', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#252525",
+                      "surface-container-high": "#2a2a2a",
+                      "error": "#ffb4ab",
+                      "secondary-container": "#00e3fd",
+                      "inverse-primary": "#705d00",
+                      "on-tertiary-fixed-variant": "#93001a",
+                      "surface-variant": "#353535",
+                      "on-secondary": "#00363d",
+                      "on-secondary-fixed-variant": "#004f58",
+                      "on-primary": "#3a3000",
+                      "on-error": "#690005",
+                      "on-tertiary-container": "#b91e2d",
+                      "tertiary-fixed": "#ffdad8",
+                      "surface-tint": "#e9c400",
+                      "outline-variant": "#4d4732",
+                      "on-tertiary": "#680010",
+                      "on-surface-variant": "#d0c6ab",
+                      "inverse-on-surface": "#313030",
+                      "on-background": "#e5e2e1",
+                      "surface-container": "#20201f",
+                      "secondary": "#bdf4ff",
+                      "on-secondary-fixed": "#001f24",
+                      "surface-dim": "#131313",
+                      "error-container": "#93000a",
+                      "on-secondary-container": "#00616d",
+                      "void-purple": "#8A2BE2",
+                      "secondary-fixed-dim": "#00daf3",
+                      "outline": "#999077",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-lowest": "#0e0e0e",
+                      "surface-deep": "#0F0F0F",
+                      "primary": "#fff6df",
+                      "primary-fixed": "#ffe16d",
+                      "on-primary-fixed-variant": "#544600",
+                      "on-primary-fixed": "#221b00",
+                      "on-primary-container": "#705e00",
+                      "hextech-blue": "#0AC8B9",
+                      "surface-container-highest": "#353535",
+                      "surface-container-low": "#1b1b1b",
+                      "on-surface": "#e5e2e1",
+                      "inverse-surface": "#e5e2e1",
+                      "tertiary-fixed-dim": "#ffb3b0",
+                      "tertiary": "#fff4f2",
+                      "tertiary-container": "#ffcecc",
+                      "on-tertiary-fixed": "#410006",
+                      "primary-fixed-dim": "#e9c400",
+                      "secondary-fixed": "#9cf0ff",
+                      "background": "#131313",
+                      "surface": "#131313",
+                      "primary-container": "#ffd700"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "48px",
+                      "gutter": "24px",
+                      "section-gap": "80px",
+                      "container-max": "1280px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Anton"],
+                      "display-lg": ["Anton"],
+                      "headline-xl": ["Anton"],
+                      "headline-lg": ["Anton"],
+                      "body-md": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "label-caps": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                      "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                      "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background selection:bg-hextech-blue/30">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-surface-variant shadow-md">
+<div class="flex justify-between items-center px-margin-desktop h-20 max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-lg italic uppercase text-primary dark:text-primary tracking-tighter">
+                Nexus Elite
+            </div>
+<div class="hidden md:flex space-x-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Courses</a>
+<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1" href="#">Community</a>
+</div>
+<div class="flex items-center space-x-6">
+<div class="flex space-x-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">person</span>
+</div>
+<button class="bg-primary-container text-on-primary font-label-caps text-label-caps px-6 py-2 gold-glow hover:scale-105 transition-transform flex items-center gap-2">
+                    Join Now
+                    <span class="material-symbols-outlined text-sm">play_arrow</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[50vh] flex items-center justify-center overflow-hidden border-b border-surface-variant">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-30 grayscale contrast-125" data-alt="A cinematic, high-contrast digital environment inspired by competitive gaming arenas, featuring dark obsidian surfaces and intricate geometric patterns glowing in neon teal. The atmosphere is charged with professional energy and strategic intensity. Subtle particle effects dance in the air, creating a deep, atmospheric sense of space and high-tech elegance consistent with elite esports branding." src="https://lh3.googleusercontent.com/aida/AP1WRLtbgvLnpL0VDTD5gzCkhnhFN_UE0yAZM25fI6TKP8ewCeck__bLmhIz_JYsyHc9rce-CR2yhsOpn8paO_bG9wHW0GW6CqT0rh1PyqYbjuod1yCGCPQE_kE3TfvmCjkFqkZhWpvY4sUCXXjIQIb2IDP9T7Zg-68XQkTRGfanJc6Ids2mhCaX-Hnxrfx-TY6HoTOWPGS8ls8m3wygdH-iulPAC08VLYTbk_r-_QnewbOgIraD83YU6xVbWA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tighter uppercase mb-4 italic">
+                    CỘNG ĐỒNG NEXUS ELITE
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Nơi hội tụ những anh tài Thách Đấu. Chia sẻ, học hỏi và cùng nhau vươn tới đỉnh cao.
+                </p>
+</div>
+<!-- Hextech Pattern Overlay -->
+<div class="absolute inset-0 pointer-events-none opacity-5" style="background-image: radial-gradient(#0AC8B9 1px, transparent 1px); background-size: 32px 32px;"></div>
+</section>
+<!-- Main Content Grid -->
+<div class="max-w-container-max mx-auto px-margin-desktop py-section-gap grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Main Feed -->
+<div class="lg:col-span-8 space-y-6">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline-lg text-headline-lg italic text-primary">THẢO LUẬN XU HƯỚNG</h2>
+<div class="flex gap-2">
+<button class="px-4 py-1 text-label-caps font-label-caps bg-surface-bright text-primary border border-primary/20">MỚI NHẤT</button>
+<button class="px-4 py-1 text-label-caps font-label-caps bg-primary text-background border border-primary">HOT NHẤT</button>
+</div>
+</div>
+<!-- Post Card 1 -->
+<div class="glass-panel p-6 hover:border-hextech-blue/50 transition-all duration-300 group">
+<div class="flex items-start gap-4">
+<div class="relative">
+<div class="w-12 h-12 bg-surface-variant rounded-full overflow-hidden border border-hextech-blue">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3kIlZ_xSCvpDsp-qC9qVqvrXPazewlm5V_S4rw6gDn9X3KUMAVxs8FAgwWuSYFGkd2QLMRbfAS1BMP7JP4HnOZxG6rxidz5JS4Xq3hUOYB_oBayFlezQ_NN4IH9A1H1YW7bVhra1ln6f6kiKxXihmDC5by0ESa4Ol7RbWIRO1U0Frc_TfRXp7PvkBp54k2g1rRMfxesGEmYG3YlQs19tSlerRp7bcEL_hDhBqm-B01A3jmg6OL6GUkQe5Cof54EvbLp5W8GzLDXM"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-background border border-primary text-[8px] font-label-caps px-1 text-primary">CHALLENGER</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-caps text-label-caps text-on-surface">ZED_MASTER_99</span>
+<span class="text-on-surface-variant text-[10px]">• 2 giờ trước</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface group-hover:text-hextech-blue transition-colors mb-3 leading-tight">
+                                PHÂN TÍCH META BẢN VÁ 14.X: SỰ TRỖI DẬY CỦA CÁC ĐẤU SĨ CẦU KÉO
+                            </h3>
+<div class="flex gap-2 mb-4">
+<span class="text-[10px] font-label-caps px-2 py-0.5 bg-surface-variant text-on-surface-variant border border-outline/20">#META</span>
+<span class="text-[10px] font-label-caps px-2 py-0.5 bg-surface-variant text-on-surface-variant border border-outline/20">#TOPLANE</span>
+</div>
+<div class="flex items-center gap-6 text-on-surface-variant">
+<div class="flex items-center gap-1 hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+<span class="font-label-caps text-xs">1.2K</span>
+</div>
+<div class="flex items-center gap-1 hover:text-hextech-blue cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-lg">chat_bubble</span>
+<span class="font-label-caps text-xs">84</span>
+</div>
+<div class="flex items-center gap-1 hover:text-white cursor-pointer transition-colors ml-auto">
+<span class="material-symbols-outlined text-lg">share</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Post Card 2 -->
+<div class="glass-panel p-6 hover:border-hextech-blue/50 transition-all duration-300 group">
+<div class="flex items-start gap-4">
+<div class="relative">
+<div class="w-12 h-12 bg-surface-variant rounded-full overflow-hidden border border-hextech-blue">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHkaZmDcQXNjXwrWdzwdjjAYt5f_gZMgUePa47kzAhnhYvfoEdF2G1F_HKZP3NU37lfkUvM1mu28jJ6O4iT7yelKDam_ihUhoIUopny-Aw6-rxX3-n1nBaETOfB2ceof3dPEZUGztz4okkhP3zD74RracEwJtN7QMZJbmgSZdjkriCh6MKD-ObtSHNMAq8asnFr8QnUuwdjx1O1N7wOpR-pnsubQ_xsHD7GXfY4diakiOnsR6CWczTQnpsuto60vl79jkw4DC6xh0"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-background border border-primary text-[8px] font-label-caps px-1 text-primary">CHALLENGER</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-caps text-label-caps text-on-surface">WARD_KING_VN</span>
+<span class="text-on-surface-variant text-[10px]">• 5 giờ trước</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface group-hover:text-hextech-blue transition-colors mb-3 leading-tight">
+                                MẸO KIỂM SOÁT TẦM NHÌN Ở HANG RỒNG CHO NGƯỜI CHƠI HỖ TRỢ
+                            </h3>
+<div class="flex gap-2 mb-4">
+<span class="text-[10px] font-label-caps px-2 py-0.5 bg-surface-variant text-on-surface-variant border border-outline/20">#SUPPORT</span>
+<span class="text-[10px] font-label-caps px-2 py-0.5 bg-surface-variant text-on-surface-variant border border-outline/20">#MACRO</span>
+</div>
+<div class="flex items-center gap-6 text-on-surface-variant">
+<div class="flex items-center gap-1 hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-lg">thumb_up</span>
+<span class="font-label-caps text-xs">856</span>
+</div>
+<div class="flex items-center gap-1 hover:text-hextech-blue cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-lg">chat_bubble</span>
+<span class="font-label-caps text-xs">42</span>
+</div>
+<div class="flex items-center gap-1 hover:text-white cursor-pointer transition-colors ml-auto">
+<span class="material-symbols-outlined text-lg">share</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Post Card 3 (Featured Image) -->
+<div class="glass-panel overflow-hidden border-primary/20 group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A professional tutorial screenshot showing high-level tactical gameplay in a competitive online battle arena. The screen is filled with strategic overlays, colorful ability effects, and a detailed map showing positional advantages. The visual style is crisp and educational, emphasizing complex mechanics and rapid-fire decision making in a dark-mode esports interface." src="https://lh3.googleusercontent.com/aida/ADBb0ugv7WD-kj154ls64l2oIGl8ppCnbKNhqLdu94m8yXl8A4lqYxIes1cpgEmErbofqz9neZW6NTLXuTdb9EQcFux5hTkF2EpwDQE1xT58kGq4_Y2SzgDg6ZmZtFZerjv4JwDTEQxkpJYxZUBTLRdKLwqWn-7wL8Xttu51kjxOmPzonJEz2kwzSNCV23FrFdcxZCEHORVu3v9ql3ESBEMAEEv07_uf-TFE9VuRiAFrWVmKlgUXks3j0q_cFes"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-[10px] font-label-caps px-2 py-0.5 bg-primary text-background">KHÓA HỌC HOT</span>
+<span class="text-on-surface-variant text-[10px]">Tác giả: Nexus Coaches</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-primary group-hover:text-hextech-blue transition-colors mb-4 italic">
+                            CÁCH ĐI RỪNG HIỆU QUẢ TRONG 10 PHÚT ĐẦU TRẬN
+                        </h3>
+<p class="text-body-md text-on-surface-variant mb-4 line-clamp-2">
+                            Hướng dẫn chi tiết lộ trình đi rừng tối ưu để tạo áp lực sớm và kiểm soát mục tiêu cho các Main Jungle.
+                        </p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4 text-on-surface-variant text-xs">
+<span>2.4K Lượt xem</span>
+<span>156 Bình luận</span>
+</div>
+<button class="text-hextech-blue font-label-caps text-label-caps flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                XEM CHI TIẾT <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar -->
+<aside class="lg:col-span-4 space-y-8">
+<!-- Search Bar -->
+<div class="relative group">
+<input class="w-full bg-surface-container-low border border-outline/30 focus:border-hextech-blue focus:ring-1 focus:ring-hextech-blue/50 transition-all font-body-md py-4 pl-12 rounded-none text-on-surface placeholder:text-on-surface-variant" placeholder="Tìm kiếm thảo luận..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-hextech-blue transition-colors">search</span>
+</div>
+<!-- Trending Topics -->
+<div class="glass-panel p-6">
+<h4 class="font-label-caps text-label-caps text-primary mb-6 flex items-center gap-2 border-l-4 border-primary pl-3">
+                        CHỦ ĐỀ NỔI BẬT
+                    </h4>
+<div class="flex flex-wrap gap-2">
+<a class="px-4 py-2 bg-surface-bright border border-outline/10 text-xs font-label-caps hover:bg-hextech-blue hover:text-background transition-colors" href="#">#ADC</a>
+<a class="px-4 py-2 bg-surface-bright border border-outline/10 text-xs font-label-caps hover:bg-hextech-blue hover:text-background transition-colors" href="#">#JUNGLE</a>
+<a class="px-4 py-2 bg-surface-bright border border-outline/10 text-xs font-label-caps hover:bg-hextech-blue hover:text-background transition-colors" href="#">#MACRO</a>
+<a class="px-4 py-2 bg-surface-bright border border-outline/10 text-xs font-label-caps hover:bg-hextech-blue hover:text-background transition-colors" href="#">#MECHANICS</a>
+<a class="px-4 py-2 bg-surface-bright border border-outline/10 text-xs font-label-caps hover:bg-hextech-blue hover:text-background transition-colors" href="#">#ITEMBUILD</a>
+<a class="px-4 py-2 bg-surface-bright border border-outline/10 text-xs font-label-caps hover:bg-hextech-blue hover:text-background transition-colors" href="#">#PATCHNOTES</a>
+</div>
+</div>
+<!-- Leaderboard -->
+<div class="glass-panel p-6">
+<h4 class="font-label-caps text-label-caps text-primary mb-6 flex items-center gap-2 border-l-4 border-primary pl-3">
+                        BẢNG XẾP HẠNG ĐÓNG GÓP
+                    </h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="font-display-lg text-2xl text-primary italic">01</span>
+<div class="w-10 h-10 rounded-full border border-primary overflow-hidden">
+<img alt="Rank 1" class="w-full h-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3gzXFbzQxp7WuJNpqFbJVw3j-_xeUTaC1ZA9c3j-ehQUNx97mRPH5dFD0gldTECX2wP947TAeQMMhsd7_bvJX2AfURG9-hG0nLACs61RnxR1Kde0NiO2E0NxvGkCg32S_M12lrMhF3jnhRTdHyIHu2nXS39KuxiO9To4_BRRiOTcvQoVgNHoHz3QVzOGEkLOJcYfxmPpg5iriX_akPMpPj1tnOgfJlilvmf209X4-oxaJnz9fvsPcbxhOey8ovOlOIZDAOq9bq24"/>
+</div>
+<div class="flex-1">
+<div class="text-xs font-label-caps text-on-surface">LEGENDRY_MID</div>
+<div class="text-[10px] text-on-surface-variant uppercase">8,450 points</div>
+</div>
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="flex items-center gap-3 opacity-90">
+<span class="font-display-lg text-2xl text-on-surface-variant italic">02</span>
+<div class="w-10 h-10 rounded-full border border-outline overflow-hidden">
+<img alt="Rank 2" class="w-full h-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5IdEeZ7lVgQ0y3mVr27DonKllB_6oYRWM4ee0IBFW5m6XbArsRHYgzWARoTRNYz9MY-1y5XuL9EGnWDpuucQZ0wwpG62YL-ScL0j96wOeEIfrzQ75WfQ0N25-hNRQyI-NCO83ii1WOZ0SKB5WTCfQD3w87DkY_ynDmGNlai-SlLZR_QU8anUGRqOd9pE44pv7Dr0ju3VfpLDaco--Wt8bRiE7Mu82ehFow5D1_8SQgeWxEO06ov08Nf6MMut0WEgHPWu3Pis5Xn8"/>
+</div>
+<div class="flex-1">
+<div class="text-xs font-label-caps text-on-surface">COACH_X</div>
+<div class="text-[10px] text-on-surface-variant uppercase">7,120 points</div>
+</div>
+</div>
+<div class="flex items-center gap-3 opacity-80">
+<span class="font-display-lg text-2xl text-on-surface-variant italic">03</span>
+<div class="w-10 h-10 rounded-full border border-outline overflow-hidden">
+<img alt="Rank 3" class="w-full h-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0F_okYW2tzgXG0r5bHkgnI0jzXHws2PSN2pnOB2r5T2It3yGua4JFw4ksySzRt1bVNvZ7OlVRGlutytzlalFxL9W8NV-mf5F6iqIzsRSTisyG6KNQg99otxALoffvqCeRVDiwFJdnT1ax33Nj1lRx6WvLmSX7HYoi3C5C_HUOI4MYVWQG7xtyps4FGCTb5Ll7pPDfRyVqpgfLeVI4FgvI0eZAbIQrR6nrQMGaUhEdIOEISx8jAl_PB_s_RQcDkHl1TeoiCuerWH4"/>
+</div>
+<div class="flex-1">
+<div class="text-xs font-label-caps text-on-surface">TOP_DOG</div>
+<div class="text-[10px] text-on-surface-variant uppercase">6,800 points</div>
+</div>
+</div>
+<div class="flex items-center gap-3 opacity-70">
+<span class="font-display-lg text-2xl text-on-surface-variant italic">04</span>
+<div class="w-10 h-10 rounded-full border border-outline overflow-hidden">
+<img alt="Rank 4" class="w-full h-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoLE3m3Cdaer9NhgS2PTQoZDBFjnsuJcC-OzTgYg8JY6F4yVZtBVrnEJ8ZJd8QvIQlR9YiyQPqxFc0gjQ694zdmpZCNxr8ZO5CASwbyvbx1PJljS5vpKNeXH7-LgO61eqZWSS5IQRD4DXEyQwJwGTElwiyT454Kp541kaDhI9nZvRvtIrw-rzaz9yDw-v3GRefxOiu0v23M9jJI3BJD3Do7yYrtAImuefZ9e15ENgixJSE_RdacxaHitDtCvgd7FgNo_CRQ3e5ej8"/>
+</div>
+<div class="flex-1">
+<div class="text-xs font-label-caps text-on-surface">ADC_CARRY</div>
+<div class="text-[10px] text-on-surface-variant uppercase">5,400 points</div>
+</div>
+</div>
+<div class="flex items-center gap-3 opacity-60">
+<span class="font-display-lg text-2xl text-on-surface-variant italic">05</span>
+<div class="w-10 h-10 rounded-full border border-outline overflow-hidden">
+<img alt="Rank 5" class="w-full h-full bg-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx5i3gsxa2urzr4kaCfrl0C3v4Lx4SlsUzkf0pswTKyUygi2ZDbb9Pd3LtFAiW9zm9AzkZRbn96vW4F5yJ2oIIkpZzb0OuzVBa0HYzVF9prV2nPgZWwimSv74QYyWVsxGavzZQi6UrV1xItev7H2ukiyR6nZC-Lp1RTIuBlgPE48fpQ_SQL-S5eu_Zh0XkgLr0jGpky3VUXz_3UD-UqWg19whi0-WQe06OM7TSYlgdv9lEo5X1UjFH2VBaRLud4b0k2iHTa_OBl94"/>
+</div>
+<div class="flex-1">
+<div class="text-xs font-label-caps text-on-surface">VISION_GOD</div>
+<div class="text-[10px] text-on-surface-variant uppercase">4,900 points</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Events -->
+<div class="glass-panel p-6 border-hextech-blue/30 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-hextech-blue/5 -rotate-45 translate-x-8 -translate-y-8"></div>
+<h4 class="font-label-caps text-label-caps text-hextech-blue mb-6 flex items-center gap-2 border-l-4 border-hextech-blue pl-3">
+                        SỰ KIỆN SẮP TỚI
+                    </h4>
+<div class="space-y-6">
+<div class="border-l-2 border-hextech-blue/20 pl-4 relative">
+<div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-hextech-blue"></div>
+<div class="text-[10px] font-label-caps text-hextech-blue mb-1">20/05 - 20:00</div>
+<div class="text-xs font-bold text-on-surface mb-1">GIAO LƯU TRỰC TIẾP VỚI COACH DOPA</div>
+<div class="text-[10px] text-on-surface-variant uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">videocam</span> LIVE STREAM
+                            </div>
+</div>
+<div class="border-l-2 border-hextech-blue/20 pl-4 relative">
+<div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-on-surface-variant"></div>
+<div class="text-[10px] font-label-caps text-on-surface-variant mb-1">25/05 - 14:00</div>
+<div class="text-xs font-bold text-on-surface mb-1">GIẢI ĐẤU CỘNG ĐỒNG NEXUS CUP</div>
+<div class="text-[10px] text-on-surface-variant uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">emoji_events</span> TOURNAMENT
+                            </div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 bg-hextech-blue/10 border border-hextech-blue/30 text-hextech-blue font-label-caps text-[10px] hover:bg-hextech-blue hover:text-background transition-all">
+                        XEM TẤT CẢ LỊCH TRÌNH
+                    </button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim dark:bg-surface-dim border-t border-surface-variant w-full py-section-gap">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop space-y-gutter md:space-y-0 max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-lg italic text-primary">Nexus Elite</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-hextech-blue transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-hextech-blue transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-hextech-blue transition-colors" href="#">Coaching Careers</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-hextech-blue transition-colors" href="#">Support</a>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant opacity-80">
+                © 2024 Nexus Elite. Mastery is a Journey.
+            </div>
+</div>
+<div class="mt-8 text-center">
+<div class="flex justify-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">language</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">campaign</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">verified</span>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll effect for navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-surface/95', 'shadow-xl');
+                nav.classList.remove('bg-surface/80');
+            } else {
+                nav.classList.remove('bg-surface/95', 'shadow-xl');
+                nav.classList.add('bg-surface/80');
+            }
+        });
+
+        // Hover effect for discussion cards
+        const cards = document.querySelectorAll('.glass-panel');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,376 @@
+.searchBar {
+  position: relative;
+  color: #FFFFFF;
+}
+
+.small {
+  width: 220px;
+}
+
+.large {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.searchBar input {
+  width: 100%;
+  border: 1px solid #2A3050;
+  background: #1A1F2E;
+  color: #FFFFFF;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.searchBar input::placeholder {
+  color: #8B9BB4;
+}
+
+.searchBar input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.searchBar input:focus {
+  border-color: #C89B3C;
+  outline: none;
+}
+
+.small input {
+  height: 36px;
+  padding: 0 36px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.large input {
+  height: 52px;
+  padding: 0 140px 0 52px;
+  border-width: 2px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.large input:focus {
+  box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.15);
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.searchIcon svg,
+.clearButton svg,
+.emptyState svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.small .searchIcon {
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: #8B9BB4;
+}
+
+.small .searchIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.large .searchIcon {
+  left: 18px;
+  width: 22px;
+  height: 22px;
+  color: #C89B3C;
+}
+
+.large .searchIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.clearButton,
+.submitButton {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border: 0;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.clearButton {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
+  color: #8B9BB4;
+}
+
+.small .clearButton {
+  right: 10px;
+}
+
+.large .clearButton {
+  right: 120px;
+}
+
+.clearButton:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.clearButton svg {
+  width: 16px;
+  height: 16px;
+}
+
+.submitButton {
+  right: 8px;
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: #C89B3C;
+  color: #0A0E1A;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.submitButton:hover {
+  background: #D7AA49;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 1000;
+  max-height: 360px;
+  overflow: hidden auto;
+  border: 1px solid #2A3050;
+  border-radius: 12px;
+  background: #1A1F2E;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.resultList {
+  display: grid;
+}
+
+.resultItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #FFFFFF;
+  cursor: pointer;
+  text-align: left;
+}
+
+.resultItem:hover {
+  background: #252D3D;
+}
+
+.activeResult {
+  border-left-color: #C89B3C;
+  background: #2A3550;
+}
+
+.resultItem img {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid #2A3050;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.resultContent {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resultTopLine,
+.resultBottomLine {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.resultTopLine strong {
+  overflow: hidden;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultTopLine em {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #2A3050;
+  color: #8B9BB4;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.resultBottomLine small {
+  overflow: hidden;
+  color: #8B9BB4;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultBottomLine b {
+  display: grid;
+  width: 24px;
+  height: 20px;
+  flex: 0 0 24px;
+  place-items: center;
+  border-radius: 4px;
+  color: #0A0E1A;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.tierS {
+  background: #FF4444;
+}
+
+.tierA {
+  background: #FF8C00;
+}
+
+.tierB {
+  background: #4CAF50;
+}
+
+.tierC {
+  background: #607D8B;
+  color: #FFFFFF !important;
+}
+
+.dropdownFooter {
+  padding: 8px 16px;
+  border-top: 1px solid #2A3050;
+  color: #8B9BB4;
+  font-size: 12px;
+  text-align: center;
+}
+
+.loadingRows {
+  display: grid;
+}
+
+.skeletonRow {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.skeletonRow span,
+.skeletonRow b,
+.skeletonRow i {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #252D3D, #344052, #252D3D);
+  background-size: 200% 100%;
+  animation: pulse 1.15s infinite;
+}
+
+.skeletonRow span {
+  width: 40px;
+  height: 40px;
+}
+
+.skeletonRow div {
+  display: grid;
+  gap: 8px;
+}
+
+.skeletonRow b {
+  width: 45%;
+  height: 12px;
+}
+
+.skeletonRow i {
+  width: 75%;
+  height: 10px;
+}
+
+.emptyState {
+  display: grid;
+  justify-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.emptyState svg {
+  width: 24px;
+  height: 24px;
+  color: #8B9BB4;
+}
+
+.emptyState p {
+  margin: 10px 0 4px;
+  color: #8B9BB4;
+  font-weight: 700;
+}
+
+.emptyState small {
+  color: #4A5568;
+  font-size: 12px;
+}
+
+@keyframes pulse {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .small,
+  .large {
+    width: 100%;
+    max-width: none;
+  }
+
+  .large input {
+    padding-right: 118px;
+  }
+
+  .large .clearButton {
+    right: 102px;
+  }
+
+  .submitButton {
+    padding: 0 14px;
+  }
+}

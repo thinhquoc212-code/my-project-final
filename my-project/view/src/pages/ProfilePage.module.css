@@ -1,0 +1,55 @@
+.page {
+  min-height: calc(100vh - 60px);
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(0, 227, 253, 0.1), transparent 28%),
+    #0F0F0F;
+  color: #FFF6DF;
+}
+
+.card {
+  display: grid;
+  width: min(520px, 100%);
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid rgba(153, 144, 119, 0.32);
+  border-radius: 8px;
+  background: #1B1B1B;
+}
+
+.card h1 {
+  margin-bottom: 8px;
+  color: #FFD700;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-size: 42px;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.card label {
+  display: grid;
+  gap: 8px;
+  color: #D0C6AB;
+  font-weight: 700;
+}
+
+.card input {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(153, 144, 119, 0.3);
+  border-radius: 4px;
+  background: #10100F;
+  color: #FFF6DF;
+}
+
+.card button {
+  height: 46px;
+  border: 0;
+  border-radius: 4px;
+  background: #FFD700;
+  color: #151100;
+  font-weight: 900;
+}

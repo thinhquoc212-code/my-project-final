@@ -1,0 +1,118 @@
+.tierList {
+  display: grid;
+  gap: 24px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 132px;
+  overflow: visible;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.badge {
+  display: grid;
+  width: 72px;
+  place-items: center;
+  color: #FFFFFF;
+  border-radius: 8px 0 0 8px;
+  font-size: 40px;
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.tierS {
+  background: #FFCC00;
+  color: #12203A;
+}
+
+.tierA {
+  background: #FF8C00;
+}
+
+.tierB {
+  background: #1E90FF;
+}
+
+.tierC {
+  background: #FF3333;
+}
+
+.cards {
+  display: flex;
+  align-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  min-height: 132px;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid #202842;
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  background: #111827;
+}
+
+.row:nth-child(1) .cards {
+  border-color: #FFCC00;
+  background: rgba(68, 64, 45, 0.78);
+}
+
+.row:nth-child(2) .cards {
+  border-color: #FF8C00;
+  background: rgba(31, 38, 58, 0.9);
+}
+
+.row:nth-child(3) .cards {
+  border-color: #1E90FF;
+  background: rgba(31, 38, 58, 0.9);
+}
+
+.row:nth-child(4) .cards {
+  border-color: #FF3333;
+  background: rgba(31, 38, 58, 0.9);
+}
+
+.skeletonCard {
+  width: 70px;
+  height: 70px;
+  flex: 0 0 70px;
+}
+
+.emptyState {
+  padding: 42px 20px;
+  border: 1px solid #2A3050;
+  border-radius: 12px;
+  background: #111827;
+  color: #8B9BB4;
+  text-align: center;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .tierList {
+    gap: 16px;
+  }
+
+  .row {
+    grid-template-columns: 52px minmax(0, 1fr);
+    min-height: 104px;
+  }
+
+  .badge {
+    width: 52px;
+    font-size: 28px;
+  }
+
+  .cards {
+    min-height: 104px;
+    gap: 8px;
+    padding: 10px;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "lol-academy-mvc",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm i && cd view && npm i && cd ../controller && npm i",
+    "server": "cd controller && node server.js",
+    "client": "cd view && npm run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "dependencies": {
+    "concurrently": "^9.0.0",
+    "dotenv": "^17.0.0",
+    "mysql2": "^3.0.0"
+  }
+}

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus Elite - Chi Tiết Khóa Học</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton:wght@100..900&amp;family=Hanken+Grotesk:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hextech-glow {
+            box-shadow: 0px 0px 20px rgba(10, 200, 185, 0.15);
+        }
+        .primary-glow:hover {
+            box-shadow: 0px 4px 20px rgba(255, 215, 0, 0.3);
+        }
+        .video-progress-gradient {
+            background: linear-gradient(90deg, #FFD700 0%, #E9C400 100%);
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(27, 27, 27, 0.8);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353535;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4d4732;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "void-purple": "#8A2BE2",
+                        "outline-variant": "#4d4732",
+                        "surface-container-highest": "#353535",
+                        "on-secondary-container": "#00616d",
+                        "secondary-fixed": "#9cf0ff",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "surface-container": "#20201f",
+                        "on-primary-fixed-variant": "#544600",
+                        "on-primary": "#3a3000",
+                        "on-secondary-fixed": "#001f24",
+                        "on-tertiary-fixed-variant": "#93001a",
+                        "surface": "#131313",
+                        "secondary-container": "#00e3fd",
+                        "on-background": "#e5e2e1",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#680010",
+                        "surface-bright": "#252525",
+                        "inverse-on-surface": "#313030",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary": "#00363d",
+                        "secondary": "#bdf4ff",
+                        "primary-fixed-dim": "#e9c400",
+                        "on-tertiary-container": "#b91e2d",
+                        "on-primary-container": "#705e00",
+                        "background": "#131313",
+                        "surface-deep": "#0F0F0F",
+                        "surface-tint": "#e9c400",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#ffe16d",
+                        "tertiary": "#fff4f2",
+                        "surface-dim": "#131313",
+                        "hextech-blue": "#0AC8B9",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed": "#221b00",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-surface-variant": "#d0c6ab",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-primary": "#705d00",
+                        "surface-container-low": "#1b1b1b",
+                        "secondary-fixed-dim": "#00daf3",
+                        "outline": "#999077",
+                        "on-error": "#690005",
+                        "primary-container": "#ffd700",
+                        "primary": "#fff6df",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#353535",
+                        "tertiary-container": "#ffcecc",
+                        "on-tertiary-fixed": "#410006",
+                        "tertiary-fixed-dim": "#ffb3b0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "container-max": "1280px",
+                        "section-gap": "80px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Anton"],
+                        "headline-lg-mobile": ["Anton"],
+                        "headline-xl": ["Anton"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Anton"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-surface-variant dark:border-outline-variant docked full-width top-0 sticky z-50 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-20">
+<div class="flex items-center gap-8">
+<a class="font-display-lg text-headline-lg text-primary dark:text-primary-fixed italic tracking-tighter" href="#">Nexus Elite</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface hover:text-primary dark:hover:text-secondary-fixed transition-colors duration-300" href="#">Trang chủ</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface hover:text-primary dark:hover:text-secondary-fixed transition-colors duration-300" href="#">Giới thiệu</a>
+<a class="font-body-md text-body-md text-primary dark:text-secondary-container font-bold border-b-2 border-primary dark:border-secondary-container pb-1" href="#">Khóa học</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-on-primary-container px-6 py-2 font-label-caps text-label-caps rounded-lg active:scale-95 transition-transform primary-glow">Đăng nhập</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8">
+<!-- Main Course Header & Video -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Video Column -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Video Player Container -->
+<div class="relative group aspect-video bg-surface-deep border border-outline-variant rounded-lg overflow-hidden hextech-glow">
+<div class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-primary-container text-8xl transition-transform group-hover:scale-110" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+<!-- Mock Thumbnail -->
+<div class="absolute inset-0 -z-10 bg-cover bg-center opacity-60" style="background-image: url('https://lh3.googleusercontent.com/aida/ADBb0uid409F-3J11t2aeaGaLgkI3a4oGN5V0wMa6E3ivNxfKtnuRqXiHcKstYYI7PeTJZTwts76yXSnTM2p8bcPB7RZbzh17KtjCrNyaDstHwL9H-Uii-k2dUAfcWmDe1qMMUczI6XKwdv_fIkl37_Gbm28d_T7JIH0m9B7kLRG3PhAgVxBkGeMIcvYc4O2WCbGNyYZrpnelucQWpENzHJw1E0N-AeWHJlQuO0jdxxoOP3Yhdca4KAEPDlIJgA')"></div>
+<!-- Video Controls -->
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent flex flex-col gap-2 translate-y-full group-hover:translate-y-0 transition-transform">
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full w-1/3 video-progress-gradient shadow-[0_0_8px_#FFD700]"></div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-container">play_arrow</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-container">volume_up</span>
+<span class="font-label-caps text-xs">15:20 / 45:00</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-container">settings</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-container">fullscreen</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Meta Info -->
+<div class="space-y-4">
+<div class="flex flex-wrap items-center gap-3">
+<span class="bg-hextech-blue/10 text-hextech-blue border border-hextech-blue/20 px-3 py-1 rounded-full font-label-caps text-[10px]">PROFESSIONAL</span>
+<span class="bg-void-purple/10 text-void-purple border border-void-purple/20 px-3 py-1 rounded-full font-label-caps text-[10px]">JUNGLE ROLE</span>
+<div class="flex items-center gap-1 text-primary-container ml-auto">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps">4.9 (1,240 REVIEWS)</span>
+</div>
+</div>
+<h1 class="font-headline-xl text-headline-xl uppercase tracking-tight text-primary-fixed-dim">KIỂM SOÁT RỪNG SEASON 16</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-3xl leading-relaxed">
+                        Làm chủ nhịp độ trận đấu thông qua kỹ thuật pathing hiện đại, tối ưu hóa vòng rừng và khả năng đọc bản đồ cấp cao. Khóa học dành cho những người chơi muốn vươn tới mức rank Thách Đấu.
+                    </p>
+<div class="flex items-center gap-6 pt-2">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-hextech-blue">schedule</span>
+<span class="font-label-caps">45 MIN</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-hextech-blue">menu_book</span>
+<span class="font-label-caps">12 BÀI GIẢNG</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-hextech-blue">trending_up</span>
+<span class="font-label-caps">LEVEL: CAO CẤP</span>
+</div>
+</div>
+</div>
+<!-- Instructor Card -->
+<div class="p-6 bg-surface-container-low border border-outline-variant rounded-lg flex items-center gap-6 mt-section-gap">
+<div class="relative shrink-0">
+<img alt="Challenger Kade Instructor" class="w-20 h-20 rounded-full object-cover border-2 border-primary-container" src="https://lh3.googleusercontent.com/aida/ADBb0uid409F-3J11t2aeaGaLgkI3a4oGN5V0wMa6E3ivNxfKtnuRqXiHcKstYYI7PeTJZTwts76yXSnTM2p8bcPB7RZbzh17KtjCrNyaDstHwL9H-Uii-k2dUAfcWmDe1qMMUczI6XKwdv_fIkl37_Gbm28d_T7JIH0m9B7kLRG3PhAgVxBkGeMIcvYc4O2WCbGNyYZrpnelucQWpENzHJw1E0N-AeWHJlQuO0jdxxoOP3Yhdca4KAEPDlIJgA"/>
+<div class="absolute -bottom-1 -right-1 bg-primary-container text-on-primary w-6 h-6 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="font-label-caps text-xs text-primary-container mb-1">CHUYÊN GIA GIẢNG DẠY</p>
+<h3 class="font-headline-lg text-headline-lg uppercase">Challenger Kade</h3>
+<p class="text-on-surface-variant text-sm mt-1">Hơn 5 năm kinh nghiệm tại Thách Đấu Hàn Quốc. Chuyên gia phân tích chiến thuật cho các đội tuyển chuyên nghiệp VCS và LCK.</p>
+</div>
+<button class="hidden sm:block border border-outline px-4 py-2 rounded-lg hover:border-primary-container hover:text-primary-container transition-colors font-label-caps text-xs">XEM HỒ SƠ</button>
+</div>
+</div>
+<!-- Sidebar Column -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- CTA Box -->
+<div class="p-1 bg-gradient-to-br from-primary-container to-hextech-blue rounded-xl">
+<div class="bg-surface-deep p-6 rounded-lg text-center space-y-4">
+<h4 class="font-display-lg text-headline-lg uppercase text-primary-fixed-dim">SẴN SÀNG CHƯA?</h4>
+<p class="text-on-surface-variant text-sm">Tiếp tục hành trình trở thành bậc thầy rừng xanh của bạn ngay hôm nay.</p>
+<button class="w-full bg-primary-container text-on-primary font-headline-lg py-4 rounded-lg active:scale-95 transition-transform primary-glow">BẮT ĐẦU HỌC NGAY</button>
+<div class="flex items-center justify-center gap-2 text-xs font-label-caps text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">workspace_premium</span>
+                            CẤP CHỨNG CHỈ HOÀN THÀNH
+                        </div>
+</div>
+</div>
+<!-- Curriculum -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container">
+<h3 class="font-label-caps">LỘ TRÌNH KHÓA HỌC</h3>
+<span class="text-[10px] bg-surface-container-highest px-2 py-1 rounded">25% HOÀN THÀNH</span>
+</div>
+<div class="divide-y divide-outline-variant max-h-[500px] overflow-y-auto">
+<!-- Module 1 -->
+<div class="p-4 bg-surface-container-highest/20">
+<p class="text-[10px] font-label-caps text-on-surface-variant mb-2">CHƯƠNG 1: NỀN TẢNG</p>
+<div class="space-y-3">
+<div class="flex items-center gap-3 group cursor-pointer">
+<span class="material-symbols-outlined text-hextech-blue text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex-1">
+<p class="text-sm font-medium group-hover:text-primary-container transition-colors">Tư duy chọn tướng rừng (Drafting)</p>
+<p class="text-[10px] text-on-surface-variant">08:20</p>
+</div>
+</div>
+<div class="flex items-center gap-3 group cursor-pointer">
+<span class="material-symbols-outlined text-primary-container text-sm">play_circle</span>
+<div class="flex-1">
+<p class="text-sm font-medium group-hover:text-primary-container transition-colors">Vòng rừng tối ưu mùa 16</p>
+<p class="text-[10px] text-on-surface-variant">12:45 • Đang học</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Module 2 -->
+<div class="p-4">
+<p class="text-[10px] font-label-caps text-on-surface-variant mb-2">CHƯƠNG 2: KIỂM SOÁT</p>
+<div class="space-y-3">
+<div class="flex items-center gap-3 group cursor-pointer opacity-50">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">lock</span>
+<div class="flex-1">
+<p class="text-sm font-medium group-hover:text-primary-container transition-colors">Kỹ thuật Counter-jungle</p>
+<p class="text-[10px] text-on-surface-variant">15:10</p>
+</div>
+</div>
+<div class="flex items-center gap-3 group cursor-pointer opacity-50">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">lock</span>
+<div class="flex-1">
+<p class="text-sm font-medium group-hover:text-primary-container transition-colors">Thiết lập thế gank đường dưới</p>
+<p class="text-[10px] text-on-surface-variant">09:30</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Resources -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-6 space-y-4">
+<h3 class="font-label-caps text-primary-fixed-dim border-b border-outline-variant pb-2">TÀI LIỆU ĐÍNH KÈM</h3>
+<div class="space-y-3">
+<a class="flex items-center justify-between p-3 bg-surface-container-highest rounded border border-transparent hover:border-hextech-blue group transition-all" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-red-400">picture_as_pdf</span>
+<span class="text-xs font-medium">Jungle Cheat Sheet v16.4</span>
+</div>
+<span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">download</span>
+</a>
+<a class="flex items-center justify-between p-3 bg-surface-container-highest rounded border border-transparent hover:border-hextech-blue group transition-all" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-400">description</span>
+<span class="text-xs font-medium">Bảng bổ trợ cho từng kèo đấu</span>
+</div>
+<span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">download</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-deep border-t border-surface-variant dark:border-outline-variant full-width mt-section-gap">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="flex flex-col items-center md:items-start mb-8 md:mb-0">
+<span class="font-display-lg text-headline-lg text-primary dark:text-primary-fixed">Nexus Elite</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">© 2024 Nexus Elite. All rights reserved. Mastering the Rift.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-hextech-blue dark:hover:text-secondary-container transition-colors" href="#">Điều khoản</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-hextech-blue dark:hover:text-secondary-container transition-colors" href="#">Bảo mật</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-hextech-blue dark:hover:text-secondary-container transition-colors" href="#">Liên hệ</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-hextech-blue dark:hover:text-secondary-container transition-colors" href="#">Hỗ trợ</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for Curriculum items
+        document.querySelectorAll('.group.cursor-pointer').forEach(item => {
+            item.addEventListener('click', function() {
+                if (!this.classList.contains('opacity-50')) {
+                    console.log('Switching to lecture...');
+                    // In a real app, this would trigger the video player to load a new source
+                }
+            });
+        });
+
+        // Atmospheric effect: Subtle mouse-following glow for cards
+        document.addEventListener('mousemove', (e) => {
+            const glows = document.querySelectorAll('.hextech-glow');
+            glows.forEach(glow => {
+                const rect = glow.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                if (x > 0 && y > 0 && x < rect.width && y < rect.height) {
+                    glow.style.boxShadow = `0px 0px 30px rgba(10, 200, 185, 0.25)`;
+                } else {
+                    glow.style.boxShadow = `0px 0px 20px rgba(10, 200, 185, 0.15)`;
+                }
+            });
+        });
+    </script>
+</body></html>
